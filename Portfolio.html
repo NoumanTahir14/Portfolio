@@ -18,9 +18,20 @@
       color: #222;
       background-color: #f5f5f5;
       padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr); /* 12-column grid */
+      gap: 20px;
+      max-width: 1200px;
+      width: 100%;
     }
 
     header {
+      grid-column: 1 / -1; /* span all 12 columns */
       text-align: center;
       background: #000;
       color: #fff;
@@ -46,9 +57,7 @@
     section {
       background: #fff;
       padding: 20px;
-      margin: 20px auto;
       border-radius: 10px;
-      max-width: 900px;
       box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
 
@@ -75,20 +84,51 @@
     }
 
     footer {
+      grid-column: 1 / -1;
       text-align: center;
-      margin-top: 40px;
+      margin-top: 20px;
       font-size: 0.9em;
       color: #666;
     }
 
+    /* Layout placements */
+    .summary {
+      grid-column: span 12;
+    }
+
+    .skills {
+      grid-column: span 6;
+    }
+
+    .projects {
+      grid-column: span 6;
+    }
+
+    .education {
+      grid-column: span 8;
+    }
+
+    .certifications {
+      grid-column: span 4;
+    }
+
     /* Responsive Design */
+    @media (max-width: 992px) {
+      .skills,
+      .projects,
+      .education,
+      .certifications {
+        grid-column: span 12; /* Stack vertically on smaller screens */
+      }
+    }
+
     @media (max-width: 768px) {
       body {
         padding: 10px;
       }
 
       header h1 {
-        font-size: 1.5em;
+        font-size: 1.6em;
       }
 
       section {
@@ -99,71 +139,74 @@
 </head>
 
 <body>
-  <header>
-    <h1>M. Nouman Tahir</h1>
-    <p>Computer Science Student</p>
-    <p>Revenue Society, Lahore | 
-      <a href="mailto:mnoumant2005@gmail.com" style="color:#00aaff;">mnoumant2005@gmail.com</a> | 03354361765
-    </p>
-    <div class="links">
-      <a href="http://linkedin.com/in/nouman-tahir-8293b92b5" target="_blank">LinkedIn</a> |
-      <a href="https://github.com/NoumanTahir14" target="_blank">GitHub</a>
-    </div>
-  </header>
+  <div class="container">
 
-  <section class="summary">
-    <h2>Summary</h2>
-    <p>Dedicated Computer Science student with a strong foundation in software development and a passion for creating innovative solutions. Skilled in Flutter, PHP/MySQL, C++, and Python. Eager to apply theoretical knowledge to real-world projects and contribute effectively to dynamic teams.</p>
-  </section>
+    <header>
+      <h1>M. Nouman Tahir</h1>
+      <p>Computer Science Student</p>
+      <p>Revenue Society, Lahore |
+        <a href="mailto:mnoumant2005@gmail.com" style="color:#00aaff;">mnoumant2005@gmail.com</a> | 03354361765
+      </p>
+      <div class="links">
+        <a href="http://linkedin.com/in/nouman-tahir-8293b92b5" target="_blank">LinkedIn</a> |
+        <a href="https://github.com/NoumanTahir14" target="_blank">GitHub</a>
+      </div>
+    </header>
 
-  <section class="skills">
-    <h2>Technical Skills</h2>
-    <ul>
-      <li>Flutter (Mobile Application Development)</li>
-      <li>PHP (Web Development)</li>
-      <li>C++ (Logic Building and Algorithms)</li>
-      <li>Python Development</li>
-      <li>MySQL</li>
-      <li>MongoDB</li>
-    </ul>
-  </section>
+    <section class="summary">
+      <h2>Summary</h2>
+      <p>Dedicated Computer Science student with a strong foundation in software development and a passion for creating innovative solutions. Skilled in Flutter, PHP/MySQL, C++, and Python. Eager to apply theoretical knowledge to real-world projects and contribute effectively to dynamic teams.</p>
+    </section>
 
-  <section class="projects">
-    <h2>Projects & Experience</h2>
-    <div class="project">
-      <h3>Website Development (PHP)</h3>
-      <p>Developed a fully functional e-commerce website using PHP and MySQL for backend logic and database management.</p>
-      <a href="https://github.com/NoumanTahir14/Website_mysql_php.git" target="_blank">View on GitHub</a>
-    </div>
-    <div class="project">
-      <h3>Mobile Application Development (Flutter)</h3>
-      <p>Created a cross-platform mobile app emphasizing user-friendly design and smooth functionality. Integrated authentication and real-time data fetching.</p>
-      <a href="https://github.com/NoumanTahir14/MOTO-BUY-Bike-market-place.git" target="_blank">View on GitHub</a>
-    </div>
-  </section>
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <ul>
+        <li>Flutter (Mobile Application Development)</li>
+        <li>PHP (Web Development)</li>
+        <li>C++ (Logic Building and Algorithms)</li>
+        <li>Python Development</li>
+        <li>MySQL</li>
+        <li>MongoDB</li>
+      </ul>
+    </section>
 
-  <section class="education">
-    <h2>Education</h2>
-    <p><strong>National University of Sciences and Technology (NUST)</strong> — BS Computer Science (2023–2027)</p>
-    <p>4 Semesters Completed | CGPA: 3.52</p>
-    <p><strong>Government Graduate College Lahore</strong> — FSc (Pre-Medical) (2021–2023)</p>
-    <p>Marks: 880/1100 (80%)</p>
-  </section>
+    <section class="projects">
+      <h2>Projects & Experience</h2>
+      <div class="project">
+        <h3>Website Development (PHP)</h3>
+        <p>Developed a fully functional e-commerce website using PHP and MySQL for backend logic and database management.</p>
+        <a href="https://github.com/NoumanTahir14/Website_mysql_php.git" target="_blank">View on GitHub</a>
+      </div>
+      <div class="project">
+        <h3>Mobile Application Development (Flutter)</h3>
+        <p>Created a cross-platform mobile app emphasizing user-friendly design and smooth functionality. Integrated authentication and real-time data fetching.</p>
+        <a href="https://github.com/NoumanTahir14/MOTO-BUY-Bike-market-place.git" target="_blank">View on GitHub</a>
+      </div>
+    </section>
 
-  <section class="certifications">
-    <h2>Certifications</h2>
-    <ul>
-      <li>Python Essentials 1 (CISCO)</li>
-      <li>Web Development Workshop (NUST)</li>
-      <li>Machine Learning (DEEPLEARNING.AI)</li>
-      <li>Vibe Coding (SCRIMBA)</li>
+    <section class="education">
+      <h2>Education</h2>
+      <p><strong>National University of Sciences and Technology (NUST)</strong> — BS Computer Science (2023–2027)</p>
+      <p>4 Semesters Completed | CGPA: 3.52</p>
+      <p><strong>Government Graduate College Lahore</strong> — FSc (Pre-Medical) (2021–2023)</p>
+      <p>Marks: 880/1100 (80%)</p>
+    </section>
 
+    <section class="certifications">
+      <h2>Certifications</h2>
+      <ul>
+        <li>Python Essentials 1 (CISCO)</li>
+        <li>Web Development Workshop (NUST)</li>
+        <li>Machine Learning (DEEPLEARNING.AI)</li>
+        <li>Vibe Coding (SCRIMBA)</li>
+      </ul>
+    </section>
 
-    </ul>
-  </section>
+    <footer>
+      <p>© 2025 M. Nouman Tahir | Built with HTML & CSS</p>
+    </footer>
 
-  <footer>
-    <p>© 2025 M. Nouman Tahir | Built with HTML & CSS</p>
-  </footer>
+  </div>
 </body>
 </html>
+
